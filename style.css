@@ -1,0 +1,323 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #01101a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.game {
+  position: relative;
+  width: 895px;
+  height: 350px;
+  overflow: hidden;
+  border: 2px solid #333;
+  border-radius: 6px;
+}
+
+/* 🌳 Fundo fixo da floresta */
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("teste.avif") center bottom no-repeat;
+  background-size: cover;
+  z-index: 1;
+}
+
+/* 🌲 Árvores distantes (lentas) */
+.trees-back {
+  position: absolute;
+  bottom: 30px;
+  width: 300%;
+  height: 180px;
+  background: url("eita.png") repeat-x;
+  background-size: contain;
+  animation: moveBackTrees 20s linear infinite;
+  z-index: 2;
+  opacity: 0.8;
+}
+
+/* 🌴 Árvores próximas (rápidas)*/
+.trees-front {
+  position: absolute;
+  bottom: 25px;
+  width: 400%;
+  height: 300px;
+  background: url("eita.png") repeat-x;
+  background-size: contain;
+  animation: moveFrontTrees 8s linear infinite;
+  z-index: 3;
+}
+
+/* 🌍 Chão */
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 195%;
+  height: 70px;
+  background: url("chao.png") repeat-x;
+  animation: moveGround 2s linear infinite;
+  z-index: 4;
+  background-size: 900px 70px;
+}
+
+/* ⚙️ Animações */
+@keyframes moveBackTrees {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.3%); }
+}
+
+@keyframes moveFrontTrees {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes moveGround {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ✋ Pausa */
+.paused .trees-back,
+.paused .trees-front,
+.paused .ground {
+  animation-play-state: paused;
+}
+
+/* 🧱 Jogador */
+#player {
+  position: absolute;
+  bottom: 30px;
+  left: 50px;
+  width: 85px;
+  height: 85px;
+  background: url("boneco.png") center/contain no-repeat;
+  z-index: 5;
+}
+
+/* 🚧 Obstáculos */
+.obstacle {
+  position: absolute;
+  bottom: 30px;
+  right: -60px;
+  width: 50px;
+  height: 50px;
+  background: url("lapide.png") center/contain no-repeat;
+  z-index: 5;
+}
+
+/* 🧾 Interface */
+#score, #level, #record {
+  position: absolute;
+  top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #999999;
+  z-index: 10;
+  background: rgba(42, 42, 53, 0.8);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+#score { left: 10px; }
+#record { right: 150px; }
+#level { right: 10px; }
+
+/* 🕹 Tela inicial */
+#start-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(207, 207, 207, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+#start-screen h1 {
+  color: rgb(0, 0, 0);
+}
+
+
+.menu-buttons {
+  display: flex;
+  gap: 20px;
+   justify-content: center; /* centraliza horizontalmente */
+  align-items: center;     /* centraliza verticalmente (se houver altura definida) */
+  
+}
+
+#start-btn, #about-btn {
+  font-size: 20px;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+#start-btn { background: #2f6622; }
+#about-btn { background:rgb(131, 15, 15); }
+
+#start-btn:hover { background: #417c2c; }
+#about-btn:hover { background:  rgb(163, 38, 38); }
+
+/* 🔍 Tela Sobre */
+#about-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+}
+
+.about-box {
+  background: #fff;
+  width: 70%;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.about-box h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.about-box p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#close-about {
+  font-size: 18px;
+  padding: 10px 25px;
+  background: #2f6622;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#close-about:hover {
+  background: #417c2c;
+}
+
+/* 🕹 Tela Game Over */
+#game-over {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+
+  /* 👉 Mesma imagem da tela inicial */
+  background: url("teste.avif") center/cover no-repeat;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+
+  /* remover o branco antigo */
+}
+
+.gameover-box {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px 60px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  
+}
+
+
+#game-over h1 {
+  color: rgb(131, 15, 15);
+  font-size: 48px;
+  
+  flex-direction: column;  /* se quiser que os botões fiquem em coluna */
+  align-items: center;     /* centraliza verticalmente (se houver altura definida) */
+}
+
+#game-over .buttons {
+  display: flex;
+  gap: 20px;
+}
+
+#yes-btn, #no-btn {
+  font-size: 20px;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  align-items: center; 
+}
+
+#yes-btn { background: #315529; }
+#no-btn { background:rgb(131, 15, 15); }
+
+#yes-btn:hover { background: #4d7a43; }
+#no-btn:hover { background: rgb(163, 38, 38); }
+
+
+#start-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  
+  /* 👉 AQUI COLOCAMOS A IMAGEM DE FUNDO */
+  background: url("teste.avif") center/cover no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  
+}
+
+/* Bloco branco da tela inicial */
+.start-box {
+  background:  rgba(255, 255, 255, 0.85); /* branco com transparência */
+  padding: 30px 50px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.buttons {
+  display: flex;           /* permite alinhamento */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center;     /* centraliza verticalmente (se houver altura definida) */
+  gap: 20px;               /* espaço entre botões, opcional */
+  
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornada Sombria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game">
+
+    <!-- Fundo -->
+    <div class="background">
+      <div class="bg-image"></div>
+      <div class="trees-back"></div>
+      <div class="trees-front"></div>
+      <div class="ground"></div>
+    </div>
+
+    <!-- Jogador e interface -->
+    <div id="player"></div>
+    <div id="score">Pontuação: 0</div>
+    <div id="level">Nível: 1</div>
+    <div id="record">Recorde: 0</div>
+
+    <!-- TELA INICIAL -->
+<div id="start-screen">
+  <div class="start-box">
+    <h1>Jornada Sombria</h1>
+
+    <div class="menu-buttons">
+      <button id="start-btn">Jogar</button>
+      <button id="about-btn">Sobre</button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- TELA SOBRE -->
+    <div id="about-screen">
+      <div class="about-box">
+        <h2>Sobre o Jogo</h2>
+        <p>
+          <strong>Jornada Sombria</strong> é um jogo de corrida infinita onde você controla um senhor coveiro que deve correr pelo cemitério
+          desviando de lapides e tentando alcançar a maior pontuação possível.
+          <br><br>
+          Criado por: <strong>Júlia Freitas e Carvalho</strong>
+        </p>
+        <button id="close-about">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Game Over -->
+<div id="game-over">
+  <div class="gameover-box">
+    <h1>Game Over</h1>
+    <h2>Quer jogar novamente?</h2>  
+    <div class="buttons">
+      <button id="yes-btn">Sim</button>
+      <button id="no-btn">Não</button>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
